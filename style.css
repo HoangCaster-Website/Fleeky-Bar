@@ -255,7 +255,7 @@ em { font-family: var(--serif); font-weight: 400; }
 .final-cta .button { margin-top: 42px; }
 
 /* Footer signs off like the last page of a magazine. */
-.site-footer { padding: 65px var(--gutter) 24px; border-top: 1px solid var(--hairline); background: #0e060c; }
+.site-footer { padding: 65px var(--gutter) 84px; border-top: 1px solid var(--hairline); background: #0e060c; }
 .footer-main { display: grid; grid-template-columns: 1fr 1.2fr; gap: 80px; padding-bottom: 70px; }
 .footer-wordmark { display: inline-block; color: var(--rose); font: clamp(2.4rem, 4.5vw, 4.5rem)/1.05 var(--display); letter-spacing: -.025em; text-transform: uppercase; }
 .footer-wordmark:hover { color: var(--rose); }
@@ -471,6 +471,44 @@ body.lookbook-open, body.menu-open { overflow: hidden; }
   .lookbook-note { grid-area: 6 / 4 / 8 / 7; align-self: center; font-size: 1.2rem; }
   .gallery-link { margin-top: 28px; }
 }
+/* Show the ticket only after Salonized installs its voucher link handler. */
+.voucher-link {
+  display: none;
+  position: fixed;
+  z-index: 35;
+  left: var(--gutter);
+  bottom: max(22px, env(safe-area-inset-bottom));
+  translate: 0 var(--voucher-offset, 0px);
+  filter: drop-shadow(0 3px 0 #3e0035) drop-shadow(0 4px 10px #13081166);
+}
+@supports selector(:has(*)) {
+  .voucher-link:has(~ iframe[src^="https://widget.salonized.com/button"][src*="name=voucher"]) { display: block; }
+  .voucher-link ~ iframe[src^="https://widget.salonized.com/button"][src*="name=voucher"] { display: none; }
+}
+.voucher-ticket {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 46px;
+  padding-right: 14px;
+  color: #3e0035;
+  background: linear-gradient(115deg, var(--rose), #ffd4f2 32%, #fff3fc 50%, #ffc1eb 76%, var(--rose));
+  mask: radial-gradient(circle at 45px 0, transparent 4px, black 4.5px),
+        radial-gradient(circle at 45px 100%, transparent 4px, black 4.5px);
+  mask-composite: intersect;
+  font-size: .7rem;
+  font-weight: 800;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  transition: transform .2s var(--ease);
+}
+.voucher-gift { width: 46px; height: 32px; padding: 5px 11px; border-right: 1px dashed #3e003580; }
+.voucher-ticket .icon { font-size: 1.1rem; }
+@media (prefers-reduced-motion: no-preference) {
+  .voucher-link:is(:hover, :focus-visible) .voucher-ticket { transform: translateY(-2px); }
+  .voucher-link:active .voucher-ticket { transform: scale(.97); }
+}
+
 @media (min-width: 1600px) {
   .hero-visual { top: 286px; height: 550px; }
   .hero-bar { top: 385px; }
@@ -506,7 +544,7 @@ body.lookbook-open, body.menu-open { overflow: hidden; }
   .hero-scroll { display: none; }
 }
 @media (max-width: 520px) {
-  .hero-stage { height: 810px; }
+  .hero-stage { height: 856px; }
   .hero h1 { top: 157px; }
   .hero-echo { top: 6px; left: 7px; }
   .hero-visual { top: 230px; left: 18%; width: 70%; height: 355px; }
@@ -517,11 +555,16 @@ body.lookbook-open, body.menu-open { overflow: hidden; }
   .hero-index { top: 278px; }
   .hero-copy { width: 100%; }
   .hero-intro { font-size: .86rem; }
-  .hero-copy .button-row { gap: 18px; }
+  .hero-copy .button-row { gap: 12px; }
   .photo-index { font-size: .43rem; }
 }
 @media (max-width: 390px) {
-  .hero-stage { height: 870px; }
+  .hero-stage { height: 840px; }
+  .hero-copy .button { padding-inline: 14px; gap: 12px; }
+  .voucher-ticket { gap: 8px; padding-right: 10px; font-size: .65rem; }
+}
+@media (max-width: 365px) {
+  .hero-stage { height: 910px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

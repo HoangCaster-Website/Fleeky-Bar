@@ -48,6 +48,25 @@
   });
 
   const hero = document.querySelector('.hero');
+  // Keep the floating voucher above the booking links until there is room below them.
+  const heroCopy = document.querySelector('.hero-copy');
+  const voucher = document.querySelector('.voucher-link');
+  if (heroCopy && voucher) {
+    const gap = 16;
+    const positionVoucher = () => {
+      // offsetTop ignores our translate, so we always measure the resting position.
+      const buttonTop = voucher.offsetTop;
+      const { top, bottom } = heroCopy.getBoundingClientRect();
+      const offset = bottom + gap <= buttonTop ? 0 : Math.min(0, top - gap - buttonTop - voucher.offsetHeight);
+      voucher.style.setProperty('--voucher-offset', `${offset}px`);
+    };
+    const voucherObserver = new ResizeObserver(positionVoucher);
+    voucherObserver.observe(voucher);
+    voucherObserver.observe(heroCopy);
+    window.addEventListener('scroll', positionVoucher, { passive: true });
+    window.addEventListener('resize', positionVoucher);
+  }
+
   if (header && hero) {
     const headerObserver = new IntersectionObserver(
       ([entry]) => header.classList.toggle('is-scrolled', !entry.isIntersecting),
